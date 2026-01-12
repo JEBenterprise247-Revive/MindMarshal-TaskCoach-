@@ -1,2 +1,36 @@
-# MindMarshal-TaskCoach-
-MindMarshal is an adaptive task‑coaching system that helps users stay focused, accountable, and consistent through structured prompts, progress tracking, and supportive guidance.
+# 🧭 MindMarshal TaskCoach  
+A structured, adaptive task‑coaching system designed to help users stay focused, consistent, and accountable.
+
+## Overview  
+MindMarshal is a productivity companion that blends task management with supportive coaching. It helps users break down goals, stay on track, and maintain momentum through clear prompts, progress reflection, and simple accountability loops.
+
+## ✨ Features  
+- Task breakdown prompts for clarity and direction  
+- Daily accountability check‑ins  
+- Progress reflection and adaptive guidance  
+- Focus‑building routines  
+- Clean, distraction‑free structure  
+- Privacy‑first design with no tracking  
+
+## 🎯 Who It’s For  
+- People who struggle with consistency  
+- Entrepreneurs and creators managing multiple priorities  
+- Anyone wanting a supportive task‑coaching system  
+
+## 📁 Project Structure  
+/ MindMarshal  
+│── /docs  
+│── /assets  
+│── /src  
+│── README.md  
+│── LICENSE  
+
+## 🚀 Getting Started  
+MindMarshal can be used as a standalone guide or integrated into productivity apps and workflows.
+
+## 🤝 Contributing  
+Contributions and suggestions are welcome.
+
+## 📜 License  
+MIT License.
+
