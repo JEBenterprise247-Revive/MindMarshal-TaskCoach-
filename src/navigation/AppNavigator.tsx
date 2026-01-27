@@ -5,6 +5,11 @@ import React from 'react';
 import { CoachScreen } from '../screens/Coach/CoachScreen';
 import { FocusScreen } from '../screens/Focus/FocusScreen';
 import { GamesScreen } from '../screens/Games/GamesScreen';
+import { GoNoGoScreen } from '../screens/Games/GoNoGoScreen';
+import { MemoryGridScreen } from '../screens/Games/MemoryGridScreen';
+import { NBackScreen } from '../screens/Games/NBackScreen';
+import { ReactionTimeScreen } from '../screens/Games/ReactionTimeScreen';
+import { StroopScreen } from '../screens/Games/StroopScreen';
 import { HomeScreen } from '../screens/Home/HomeScreen';
 import { TaskDetailScreen } from '../screens/Tasks/TaskDetailScreen';
 import { TasksScreen } from '../screens/Tasks/TasksScreen';
@@ -45,6 +50,11 @@ type CoachStackParamList = {
 
 type GamesStackParamList = {
   Games: undefined;
+  ReactionTime: undefined;
+  Stroop: undefined;
+  MemoryGrid: undefined;
+  NBack: undefined;
+  GoNoGo: undefined;
 };
 
 const HomeStack = createNativeStackNavigator<HomeStackParamList>();
@@ -90,6 +100,11 @@ function GamesStackNavigator() {
   return (
     <GamesStack.Navigator screenOptions={{ headerShown: false }}>
       <GamesStack.Screen name="Games" component={GamesScreen} />
+      <GamesStack.Screen name="ReactionTime" component={ReactionTimeScreen} />
+      <GamesStack.Screen name="Stroop" component={StroopScreen} />
+      <GamesStack.Screen name="MemoryGrid" component={MemoryGridScreen} />
+      <GamesStack.Screen name="NBack" component={NBackScreen} />
+      <GamesStack.Screen name="GoNoGo" component={GoNoGoScreen} />
     </GamesStack.Navigator>
   );
 }
