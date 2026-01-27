@@ -3,6 +3,7 @@ import { Animated, View } from 'react-native';
 
 import { JebEnterpriseMark } from '../branding/JebEnterpriseMark';
 import { JebCopyright } from '../branding/JebCopyright';
+import { MindMarshalWordmark } from '../branding/MindMarshalWordmark';
 import { appTheme } from '../theme/appTheme';
 import { MMText } from './MMText';
 
@@ -50,10 +51,8 @@ export function BrandedLaunchOverlay({ reduceMotion, onDone }: { reduceMotion: b
       <View style={{ width: '100%', maxWidth: 520, gap: appTheme.space.xl, alignItems: 'center' }}>
         <JebEnterpriseMark size="lg" />
 
-        <View style={{ gap: 6, alignItems: 'center' }}>
-          <MMText weight="900" style={{ fontSize: 26, letterSpacing: 0.2 }}>
-            MindMarshal
-          </MMText>
+        <View style={{ gap: 10, alignItems: 'center' }}>
+          <MindMarshalWordmark size="lg" />
           <MMText variant="muted" style={{ textAlign: 'center' }}>
             Structure. Focus blocks. Coaching. Momentum.
           </MMText>

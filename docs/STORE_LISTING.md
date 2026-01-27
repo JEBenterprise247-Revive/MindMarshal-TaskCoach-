@@ -32,3 +32,7 @@ productivity, focus, tasks, habits, routine, coaching, timer, wellness
 ### Privacy policy URL
 Publish the contents of `PRIVACY_POLICY.md` on a public URL and paste it in the store console.
 
+### Branding (JEB ENTERPRISE + official MindMarshal logo)
+- Ensure your **App Icon** and **Splash** artwork include the official MindMarshal logo and JEB ENTERPRISE branding.
+- Ensure screenshots include the official logo (typically visible on launch, About, and Settings).
+

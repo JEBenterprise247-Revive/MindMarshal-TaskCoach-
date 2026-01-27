@@ -6,6 +6,7 @@ import { View } from 'react-native';
 
 import { JebEnterpriseMark } from '../../branding/JebEnterpriseMark';
 import { JebCopyright } from '../../branding/JebCopyright';
+import { MindMarshalWordmark } from '../../branding/MindMarshalWordmark';
 import { MMButton } from '../../components/MMButton';
 import { MMCard } from '../../components/MMCard';
 import { MMHeader } from '../../components/MMHeader';
@@ -27,7 +28,7 @@ export function AboutScreen() {
 
       <MMCard>
         <View style={{ gap: appTheme.space.lg, alignItems: 'center' }}>
-          <JebEnterpriseMark size="lg" />
+          <MindMarshalWordmark size="lg" />
 
           <View style={{ gap: appTheme.space.xs, alignItems: 'center' }}>
             <MMText weight="900" style={{ fontSize: 18 }}>
@@ -43,6 +44,9 @@ export function AboutScreen() {
             </MMText>
           </View>
 
+          <View style={{ width: '100%', height: 1, backgroundColor: appTheme.colors.border, opacity: 0.8 }} />
+
+          <JebEnterpriseMark size="md" />
           <JebCopyright />
 
           <MMButton label="Back to Settings" variant="secondary" onPress={() => navigation.goBack()} />
