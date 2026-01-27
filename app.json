@@ -5,7 +5,10 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
-    "platforms": ["ios", "android"],
+    "platforms": [
+      "ios",
+      "android"
+    ],
     "sdkVersion": "54.0.0",
     "ios": {
       "supportsTablet": true,
@@ -17,12 +20,16 @@
     },
     "android": {
       "package": "com.mindmarshal.taskcoach",
-      "permissions": ["RECORD_AUDIO"]
+      "permissions": [
+        "RECORD_AUDIO"
+      ]
     },
-    "plugins": ["expo-notifications"],
+    "plugins": [
+      "expo-notifications",
+      "expo-font"
+    ],
     "extra": {
       "appName": "MindMarshal TaskCoach"
     }
   }
 }
-
