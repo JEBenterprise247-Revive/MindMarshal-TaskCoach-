@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "MindMarshal TaskCoach",
+    "slug": "mindmarshal-taskcoach",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "sdkVersion": "54.0.0",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mindmarshal.taskcoach",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "MindMarshal uses the microphone for optional voice input in the Coach.",
+        "NSSpeechRecognitionUsageDescription": "MindMarshal uses speech recognition for optional voice input in the Coach."
+      }
+    },
+    "android": {
+      "package": "com.mindmarshal.taskcoach",
+      "versionCode": 1,
+      "permissions": [
+        "RECORD_AUDIO"
+      ]
+    },
+    "plugins": [
+      "expo-notifications",
+      "expo-font"
+    ],
+    "extra": {
+      "appName": "MindMarshal TaskCoach",
+      "branding": {
+        "companyName": "JEB ENTERPRISE",
+        "copyright": "Copyright © 2026 JEB ENTERPRISE. All rights reserved."
+      }
+    }
+  }
+}

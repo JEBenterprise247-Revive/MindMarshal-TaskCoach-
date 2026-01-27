@@ -26,7 +26,16 @@ MindMarshal is a productivity companion that blends task management with support
 │── LICENSE  
 
 ## 🚀 Getting Started  
-MindMarshal can be used as a standalone guide or integrated into productivity apps and workflows.
+This repo contains the full iOS + Android app (Expo).
+
+### Run the app locally
+
+```bash
+npm install
+npm start
+```
+
+Then scan the QR code with **Expo Go** (or use an emulator).
 
 ## 🤝 Contributing  
 Contributions and suggestions are welcome.
