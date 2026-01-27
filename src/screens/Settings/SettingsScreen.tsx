@@ -145,6 +145,22 @@ export function SettingsScreen() {
           />
         </View>
       </MMCard>
+
+      <MMCard>
+        <View style={{ gap: appTheme.space.md }}>
+          <MMText variant="subtitle" weight="900">
+            Wellness Disclaimer
+          </MMText>
+          <MMText variant="muted">
+            MindMarshal is a wellness, productivity, and coaching tool. It is not a medical or clinical product and
+            does not provide diagnosis or treatment. If you need medical advice, please talk with a qualified
+            professional.
+          </MMText>
+          <MMText variant="muted">
+            Your data stays on your device by default. We don’t send it to a server.
+          </MMText>
+        </View>
+      </MMCard>
     </MMScreen>
   );
 }

@@ -39,7 +39,7 @@ export type AppTheme = {
 };
 
 /**
- * MindMarshal brand: clean, sharp, motivational, ADHD‑friendly.
+ * MindMarshal brand: clean, sharp, motivational, attention‑friendly.
  * High contrast, clear surfaces, purposeful accent.
  */
 export const appTheme: AppTheme = {

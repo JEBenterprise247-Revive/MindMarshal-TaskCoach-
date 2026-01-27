@@ -126,7 +126,7 @@ export function HomeScreen() {
             Today’s Command
           </MMText>
           <MMText variant="muted">
-            We’ll keep this ADHD-friendly: one clear priority, short focus blocks, and quick wins.
+            We’ll keep this attention-friendly: one clear priority, short focus blocks, and quick wins.
           </MMText>
           <MMText variant="muted">
             Streak: <MMText weight="900">{streakDays}</MMText> day{streakDays === 1 ? '' : 's'} • Open tasks:{' '}
