@@ -9,12 +9,17 @@
     "sdkVersion": "54.0.0",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.mindmarshal.taskcoach"
+      "bundleIdentifier": "com.mindmarshal.taskcoach",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "MindMarshal uses the microphone for optional voice input in the Coach.",
+        "NSSpeechRecognitionUsageDescription": "MindMarshal uses speech recognition for optional voice input in the Coach."
+      }
     },
     "android": {
-      "package": "com.mindmarshal.taskcoach"
+      "package": "com.mindmarshal.taskcoach",
+      "permissions": ["RECORD_AUDIO"]
     },
-    "plugins": [],
+    "plugins": ["expo-notifications"],
     "extra": {
       "appName": "MindMarshal TaskCoach"
     }

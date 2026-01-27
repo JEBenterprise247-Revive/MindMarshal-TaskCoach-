@@ -43,7 +43,7 @@ export type AppTheme = {
  * High contrast, clear surfaces, purposeful accent.
  */
 export const appTheme: AppTheme = {
-  mode: 'light',
+  mode: 'dark',
   colors: {
     bg: '#0B1220',
     surface: '#0F1B2E',
