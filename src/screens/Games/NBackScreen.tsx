@@ -8,7 +8,9 @@ import { MMCard } from '../../components/MMCard';
 import { MMScreen } from '../../components/MMScreen';
 import { MMText } from '../../components/MMText';
 import type { GamesStackParamList } from '../../navigation/types';
+import { getGameCoachLine } from '../../services/coachEngine';
 import { mmHapticImpact, mmHapticSuccess } from '../../services/haptics';
+import { mmSpeak } from '../../services/tts';
 import { useAppStore } from '../../store/appStore';
 import { appTheme } from '../../theme/appTheme';
 
@@ -52,6 +54,7 @@ export function NBackScreen() {
     expectingRef.current = false;
     respondedRef.current = false;
     void mmHapticImpact(settings.hapticsEnabled, 'light');
+    mmSpeak(settings.ttsEnabled, getGameCoachLine(settings.coachMode, 'start', 'N‑Back'), settings.coachMode);
   }
 
   const end = useCallback(() => {
@@ -63,7 +66,8 @@ export function NBackScreen() {
     const score = Math.max(0, correct * 10 - wrong * 6 - missed * 4);
     logGameRun({ game: 'nBack', score, meta: { n, correct, wrong, missed, seconds: 45 } });
     void mmHapticSuccess(settings.hapticsEnabled);
-  }, [correct, logGameRun, missed, n, settings.hapticsEnabled, wrong]);
+    mmSpeak(settings.ttsEnabled, getGameCoachLine(settings.coachMode, 'end', 'N‑Back'), settings.coachMode);
+  }, [correct, logGameRun, missed, n, settings.coachMode, settings.hapticsEnabled, settings.ttsEnabled, wrong]);
 
   useEffect(() => {
     if (!running) return;

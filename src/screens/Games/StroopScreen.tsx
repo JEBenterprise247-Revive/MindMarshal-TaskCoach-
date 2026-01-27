@@ -8,7 +8,9 @@ import { MMCard } from '../../components/MMCard';
 import { MMScreen } from '../../components/MMScreen';
 import { MMText } from '../../components/MMText';
 import type { GamesStackParamList } from '../../navigation/types';
+import { getGameCoachLine } from '../../services/coachEngine';
 import { mmHapticImpact, mmHapticSuccess } from '../../services/haptics';
+import { mmSpeak } from '../../services/tts';
 import { useAppStore } from '../../store/appStore';
 import { appTheme } from '../../theme/appTheme';
 
@@ -58,6 +60,7 @@ export function StroopScreen() {
     setRule('matchColor');
     nextStimulus();
     void mmHapticImpact(settings.hapticsEnabled, 'light');
+    mmSpeak(settings.ttsEnabled, getGameCoachLine(settings.coachMode, 'start', 'Stroop Switch'), settings.coachMode);
   }
 
   const end = useCallback(() => {
@@ -71,7 +74,8 @@ export function StroopScreen() {
       meta: { correct: score, wrong, seconds: 30 },
     });
     void mmHapticSuccess(settings.hapticsEnabled);
-  }, [logGameRun, score, settings.hapticsEnabled, wrong]);
+    mmSpeak(settings.ttsEnabled, getGameCoachLine(settings.coachMode, 'end', 'Stroop Switch'), settings.coachMode);
+  }, [logGameRun, score, settings.coachMode, settings.hapticsEnabled, settings.ttsEnabled, wrong]);
 
   useEffect(() => {
     if (!running) return;

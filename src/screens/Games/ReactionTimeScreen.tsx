@@ -9,7 +9,9 @@ import { MMHeader } from '../../components/MMHeader';
 import { MMScreen } from '../../components/MMScreen';
 import { MMText } from '../../components/MMText';
 import type { GamesStackParamList } from '../../navigation/types';
+import { getGameCoachLine } from '../../services/coachEngine';
 import { mmHapticImpact, mmHapticSuccess } from '../../services/haptics';
+import { mmSpeak } from '../../services/tts';
 import { useAppStore } from '../../store/appStore';
 import { appTheme } from '../../theme/appTheme';
 
@@ -44,6 +46,7 @@ export function ReactionTimeScreen() {
     setLastMs(null);
     setPhase('waiting');
     void mmHapticImpact(settings.hapticsEnabled, 'light');
+    mmSpeak(settings.ttsEnabled, getGameCoachLine(settings.coachMode, 'start', 'Reaction Time'), settings.coachMode);
     const delay = 700 + Math.floor(Math.random() * 2200);
     timeoutRef.current = setTimeout(() => {
       readyAtRef.current = Date.now();
@@ -60,6 +63,7 @@ export function ReactionTimeScreen() {
       setLastMs(null);
       void mmHapticImpact(settings.hapticsEnabled, 'heavy');
       logGameRun({ game: 'reaction', score: 0, meta: { falseStart: true } });
+      mmSpeak(settings.ttsEnabled, getGameCoachLine(settings.coachMode, 'fail', 'Reaction Time'), settings.coachMode);
       return;
     }
     if (phase !== 'ready') return;
@@ -73,6 +77,7 @@ export function ReactionTimeScreen() {
     // Score favors faster reactions; keep simple, capped.
     const score = Math.max(0, 1000 - rt);
     logGameRun({ game: 'reaction', score, meta: { reactionMs: rt } });
+    mmSpeak(settings.ttsEnabled, getGameCoachLine(settings.coachMode, 'success', 'Reaction Time'), settings.coachMode);
   }
 
   return (

@@ -8,7 +8,9 @@ import { MMCard } from '../../components/MMCard';
 import { MMScreen } from '../../components/MMScreen';
 import { MMText } from '../../components/MMText';
 import type { GamesStackParamList } from '../../navigation/types';
+import { getGameCoachLine } from '../../services/coachEngine';
 import { mmHapticImpact, mmHapticSuccess } from '../../services/haptics';
+import { mmSpeak } from '../../services/tts';
 import { useAppStore } from '../../store/appStore';
 import { appTheme } from '../../theme/appTheme';
 
@@ -54,6 +56,7 @@ export function GoNoGoScreen() {
     tappedThisStimRef.current = false;
     setStim(nextStim());
     void mmHapticImpact(settings.hapticsEnabled, 'light');
+    mmSpeak(settings.ttsEnabled, getGameCoachLine(settings.coachMode, 'start', 'Go / No‑Go'), settings.coachMode);
   }
 
   const end = useCallback(() => {
@@ -69,7 +72,8 @@ export function GoNoGoScreen() {
       meta: { accuracy, goHits, goMisses, noGoCorrect, noGoFalse, seconds: 30 },
     });
     void mmHapticSuccess(settings.hapticsEnabled);
-  }, [accuracy, goHits, goMisses, logGameRun, noGoCorrect, noGoFalse, settings.hapticsEnabled]);
+    mmSpeak(settings.ttsEnabled, getGameCoachLine(settings.coachMode, 'end', 'Go / No‑Go'), settings.coachMode);
+  }, [accuracy, goHits, goMisses, logGameRun, noGoCorrect, noGoFalse, settings.coachMode, settings.hapticsEnabled, settings.ttsEnabled]);
 
   useEffect(() => {
     if (!running) return;

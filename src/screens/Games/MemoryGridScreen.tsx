@@ -8,7 +8,9 @@ import { MMCard } from '../../components/MMCard';
 import { MMScreen } from '../../components/MMScreen';
 import { MMText } from '../../components/MMText';
 import type { GamesStackParamList } from '../../navigation/types';
+import { getGameCoachLine } from '../../services/coachEngine';
 import { mmHapticImpact, mmHapticSuccess } from '../../services/haptics';
+import { mmSpeak } from '../../services/tts';
 import { useAppStore } from '../../store/appStore';
 import { appTheme } from '../../theme/appTheme';
 
@@ -48,6 +50,7 @@ export function MemoryGridScreen() {
   function start() {
     setLevel(1);
     startRound();
+    mmSpeak(settings.ttsEnabled, getGameCoachLine(settings.coachMode, 'start', 'Memory Grid'), settings.coachMode);
   }
 
   function toggleCell(idx: number) {
@@ -63,10 +66,12 @@ export function MemoryGridScreen() {
       const next = level + 1;
       setLevel(next);
       startRound();
+      mmSpeak(settings.ttsEnabled, getGameCoachLine(settings.coachMode, 'success', 'Memory Grid'), settings.coachMode);
     } else {
       void mmHapticImpact(settings.hapticsEnabled, 'heavy');
       setPhase('done');
       logGameRun({ game: 'memoryGrid', score: level, meta: { reachedLevel: level } });
+      mmSpeak(settings.ttsEnabled, getGameCoachLine(settings.coachMode, 'end', 'Memory Grid'), settings.coachMode);
     }
   }
 
