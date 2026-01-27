@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "MindMarshal TaskCoach",
+    "slug": "mindmarshal-taskcoach",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "platforms": ["ios", "android"],
+    "sdkVersion": "54.0.0",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mindmarshal.taskcoach"
+    },
+    "android": {
+      "package": "com.mindmarshal.taskcoach"
+    },
+    "plugins": [],
+    "extra": {
+      "appName": "MindMarshal TaskCoach"
+    }
+  }
+}
+
