@@ -1,6 +1,7 @@
 import { useNavigation } from '@react-navigation/native';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 import { MMButton } from '../../components/MMButton';
 import { MMCard } from '../../components/MMCard';
@@ -85,13 +86,30 @@ export function HomeScreen() {
 
   return (
     <MMScreen>
-      <View style={{ gap: appTheme.space.sm }}>
-        <MMText variant="title" weight="900">
-          MindMarshal
-        </MMText>
-        <MMText variant="muted">
-          Structured momentum. Clear next steps. Support that actually helps.
-        </MMText>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <View style={{ gap: appTheme.space.xs }}>
+          <MMText variant="title" weight="900">
+            MindMarshal
+          </MMText>
+          <MMText variant="muted">Structured momentum. Clear next steps. Support that actually helps.</MMText>
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Open settings"
+          onPress={() => navigation.navigate('Settings')}
+          style={{
+            height: 44,
+            width: 44,
+            borderRadius: 14,
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: appTheme.colors.surfaceAlt,
+            borderWidth: 1,
+            borderColor: appTheme.colors.border,
+          }}
+        >
+          <Ionicons name="settings-outline" size={20} color={appTheme.colors.text} />
+        </Pressable>
       </View>
 
       <MMCard>
