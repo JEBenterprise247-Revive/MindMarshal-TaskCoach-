@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 
-import type { AppSettings, CoachMode, DailyCheckin, FocusSession, GameRun, Task, UUID } from '../types/models';
+import type { AppSettings, CoachMessage, CoachMode, DailyCheckin, FocusSession, GameRun, Task, UUID } from '../types/models';
 import { toDateKey } from '../utils/dates';
 import { createId } from '../utils/ids';
 import { mmStorage } from './storage';
@@ -12,6 +12,7 @@ type AppState = {
   focusSessions: FocusSession[];
   dailyCheckins: DailyCheckin[];
   gameRuns: GameRun[];
+  coachMessages: CoachMessage[];
 
   // derived
   getOpenTasks(): Task[];
@@ -41,6 +42,10 @@ type AppState = {
 
   // games
   logGameRun(run: Omit<GameRun, 'id' | 'playedAt'> & { playedAt?: number }): UUID;
+
+  // coach
+  addCoachMessage(input: Omit<CoachMessage, 'id' | 'createdAt'> & { createdAt?: number }): UUID;
+  clearCoachMessages(): void;
 };
 
 const defaultSettings: AppSettings = {
@@ -58,6 +63,7 @@ export const useAppStore = create<AppState>()(
       focusSessions: [],
       dailyCheckins: [],
       gameRuns: [],
+      coachMessages: [],
 
       getOpenTasks() {
         return get()
@@ -189,6 +195,21 @@ export const useAppStore = create<AppState>()(
           gameRuns: [{ id, game: run.game, playedAt: run.playedAt ?? Date.now(), score: run.score, meta: run.meta }, ...s.gameRuns],
         }));
         return id;
+      },
+
+      addCoachMessage(input) {
+        const id = createId('coach');
+        set((s) => ({
+          coachMessages: [
+            ...s.coachMessages,
+            { id, createdAt: input.createdAt ?? Date.now(), role: input.role, text: input.text, mode: input.mode },
+          ],
+        }));
+        return id;
+      },
+
+      clearCoachMessages() {
+        set({ coachMessages: [] });
       },
     }),
     {

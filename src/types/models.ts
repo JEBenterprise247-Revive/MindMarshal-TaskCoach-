@@ -2,6 +2,16 @@ export type UUID = string;
 
 export type CoachMode = 'drill' | 'warm' | 'analyst';
 
+export type CoachRole = 'user' | 'coach';
+
+export type CoachMessage = {
+  id: UUID;
+  role: CoachRole;
+  text: string;
+  createdAt: number;
+  mode: CoachMode;
+};
+
 export type TaskPriority = 'low' | 'medium' | 'high';
 
 export type TaskStep = {
