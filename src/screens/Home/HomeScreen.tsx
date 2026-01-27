@@ -1,4 +1,7 @@
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { useNavigation } from '@react-navigation/native';
+import type { CompositeNavigationProp } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -8,12 +11,17 @@ import { MMCard } from '../../components/MMCard';
 import { MMInput } from '../../components/MMInput';
 import { MMScreen } from '../../components/MMScreen';
 import { MMText } from '../../components/MMText';
+import type { HomeStackParamList, MainTabsParamList } from '../../navigation/types';
 import { useAppStore } from '../../store/appStore';
 import { appTheme } from '../../theme/appTheme';
 import { toDateKey } from '../../utils/dates';
 
 export function HomeScreen() {
-  const navigation = useNavigation<any>();
+  type Nav = CompositeNavigationProp<
+    NativeStackNavigationProp<HomeStackParamList>,
+    BottomTabNavigationProp<MainTabsParamList>
+  >;
+  const navigation = useNavigation<Nav>();
   const openTasks = useAppStore((s) => s.getOpenTasks());
   const streakDays = useAppStore((s) => s.getStreakDays());
   const focusSessions = useAppStore((s) => s.focusSessions);

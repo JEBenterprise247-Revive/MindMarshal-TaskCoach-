@@ -1,4 +1,5 @@
 import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import React, { useMemo } from 'react';
 import { View } from 'react-native';
 
@@ -6,11 +7,12 @@ import { MMButton } from '../../components/MMButton';
 import { MMCard } from '../../components/MMCard';
 import { MMScreen } from '../../components/MMScreen';
 import { MMText } from '../../components/MMText';
+import type { GamesStackParamList } from '../../navigation/types';
 import { useAppStore } from '../../store/appStore';
 import { appTheme } from '../../theme/appTheme';
 
 export function GamesScreen() {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NativeStackNavigationProp<GamesStackParamList>>();
   const gameRuns = useAppStore((s) => s.gameRuns);
 
   const stats = useMemo(() => {

@@ -1,4 +1,5 @@
 import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import React, { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
@@ -6,6 +7,7 @@ import { MMButton } from '../../components/MMButton';
 import { MMCard } from '../../components/MMCard';
 import { MMScreen } from '../../components/MMScreen';
 import { MMText } from '../../components/MMText';
+import type { GamesStackParamList } from '../../navigation/types';
 import { mmHapticImpact, mmHapticSuccess } from '../../services/haptics';
 import { useAppStore } from '../../store/appStore';
 import { appTheme } from '../../theme/appTheme';
@@ -21,7 +23,7 @@ function uniqueCells(count: number, total: number) {
 }
 
 export function MemoryGridScreen() {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NativeStackNavigationProp<GamesStackParamList>>();
   const settings = useAppStore((s) => s.settings);
   const logGameRun = useAppStore((s) => s.logGameRun);
 

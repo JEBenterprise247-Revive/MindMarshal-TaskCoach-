@@ -1,4 +1,5 @@
 import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
@@ -6,6 +7,7 @@ import { MMButton } from '../../components/MMButton';
 import { MMCard } from '../../components/MMCard';
 import { MMScreen } from '../../components/MMScreen';
 import { MMText } from '../../components/MMText';
+import type { GamesStackParamList } from '../../navigation/types';
 import { mmHapticImpact, mmHapticSuccess } from '../../services/haptics';
 import { useAppStore } from '../../store/appStore';
 import { appTheme } from '../../theme/appTheme';
@@ -24,7 +26,7 @@ function pick<T>(arr: readonly T[]) {
 }
 
 export function StroopScreen() {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NativeStackNavigationProp<GamesStackParamList>>();
   const settings = useAppStore((s) => s.settings);
   const logGameRun = useAppStore((s) => s.logGameRun);
 
