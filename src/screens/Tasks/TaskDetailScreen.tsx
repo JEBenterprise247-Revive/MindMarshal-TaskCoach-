@@ -10,6 +10,7 @@ import { MMInput } from '../../components/MMInput';
 import { MMScreen } from '../../components/MMScreen';
 import { MMText } from '../../components/MMText';
 import type { TasksStackParamList } from '../../navigation/types';
+import { getTaskNudgeLine } from '../../services/coachEngine';
 import { useAppStore } from '../../store/appStore';
 import type { UUID } from '../../types/models';
 import { appTheme } from '../../theme/appTheme';
@@ -29,6 +30,7 @@ export function TaskDetailScreen() {
   const addStep = useAppStore((s) => s.addTaskStep);
   const toggleStep = useAppStore((s) => s.toggleTaskStep);
   const deleteStep = useAppStore((s) => s.deleteTaskStep);
+  const coachMode = useAppStore((s) => s.settings.coachMode);
 
   const [stepTitle, setStepTitle] = useState('');
 
@@ -88,6 +90,7 @@ export function TaskDetailScreen() {
           <MMText variant="subtitle" weight="900">
             Steps
           </MMText>
+          <MMText variant="muted">{getTaskNudgeLine(coachMode, 'detail')}</MMText>
 
           <MMInput
             label="Add a step"

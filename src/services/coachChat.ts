@@ -29,61 +29,61 @@ export function generateCoachReply(ctx: CoachContext, userText: string) {
     ctx.streakDays > 0 ? `Streak: ${ctx.streakDays} day${ctx.streakDays === 1 ? '' : 's'}. ` : '';
 
   if (!text || hasHelp) {
-    if (ctx.mode === 'drill') {
-      return `State the mission: what are you doing in the next 15 minutes?${suggestedTask ? ` Start with “${suggestedTask}”.` : ''}`;
+    if (ctx.mode === 'enforcement') {
+      return `LEVEL 3 CHECK‑IN. What’s the target for the next 15 minutes?${suggestedTask ? ` START WITH “${suggestedTask}”.` : ''}`;
     }
-    if (ctx.mode === 'analyst') {
-      return `${openerWarm}Give me: (1) your goal, (2) your blocker, (3) your available minutes. I’ll output a small plan.`;
+    if (ctx.mode === 'command') {
+      return `State the objective and the next step. How many minutes do you have?`;
     }
-    return `${openerWarm}Tell me what you want to do right now, and what’s making it hard. I’ll keep it small and doable.`;
+    return `${openerWarm}Tell me what you want to do next, and what’s making it hard. We’ll make it small and doable.`;
   }
 
   if (hasOverwhelm) {
-    if (ctx.mode === 'drill') {
-      return `Overwhelm is noise. Pick ONE: the smallest next action. Type it in 6 words or less.`;
+    if (ctx.mode === 'enforcement') {
+      return `NO SPIRALING. PICK ONE TARGET. SIX WORDS. GO.`;
     }
-    if (ctx.mode === 'analyst') {
-      return `Let’s reduce scope. Choose one task, define “done” for the next 10 minutes, then we start. What’s the smallest deliverable?`;
+    if (ctx.mode === 'command') {
+      return `Reduce scope. Define “done” for 10 minutes. What’s the smallest deliverable?`;
     }
-    return `That feeling makes sense. Let’s shrink the target: what’s one tiny step you can do in 5 minutes?`;
+    return `That makes sense. Let’s shrink the target. What’s one tiny step you can do in 5 minutes?`;
   }
 
   if (hasBreakdown) {
     if (ctx.openTasks.length === 0) {
       return `Add a task first (one sentence). Then I’ll break it into 3–5 tiny steps.`;
     }
-    if (ctx.mode === 'drill') {
-      return `Breakdown protocol: open the task, write 3 micro‑steps, execute step 1. Pick a task now.${suggestedTask ? ` I recommend “${suggestedTask}”.` : ''}`;
+    if (ctx.mode === 'enforcement') {
+      return `BREAKDOWN TIME. OPEN THE TASK. WRITE 3 MICRO‑STEPS. EXECUTE STEP 1. NOW.${suggestedTask ? ` TARGET: “${suggestedTask}”.` : ''}`;
     }
-    if (ctx.mode === 'analyst') {
-      return `Pick one task and I’ll generate steps: “prep”, “do”, “finish”, with a clear next action. Which task are we breaking down?`;
+    if (ctx.mode === 'command') {
+      return `Pick one task. I’ll output 3 steps. Which task are we breaking down?`;
     }
     return `Sure. Pick one task and we’ll make it gentle and tiny. Which task should we break down?`;
   }
 
   if (hasFocus) {
-    if (ctx.mode === 'drill') return `Good. Start a 15-minute focus block. No distractions. Report back with a result.`;
-    if (ctx.mode === 'analyst') return `Start a 15–25 minute block, then do a 60-second review. Want 15 or 25?`;
+    if (ctx.mode === 'enforcement') return `FOCUS TIMER. 15 MINUTES. NO DRIFTING. MOVE.`;
+    if (ctx.mode === 'command') return `Start a 15–25 minute block. When it ends: log the result.`;
     return `Let’s do a short focus block. 15 minutes is plenty. Start it, and I’ll check in halfway.`;
   }
 
   if (hasPlan) {
-    if (ctx.mode === 'drill') {
-      return `Plan: pick ONE task, set timer 15, do the first step. Type: “I choose ___”.`;
+    if (ctx.mode === 'enforcement') {
+      return `PLAN: PICK ONE TARGET. SET 15. EXECUTE STEP ONE. TYPE: “TARGET: ___”.`;
     }
-    if (ctx.mode === 'analyst') {
-      return `Plan template: 10m setup → 15m execute → 2m log result. What’s the task and how many minutes do you have?`;
+    if (ctx.mode === 'command') {
+      return `Plan: 2m setup → 15m execute → 2m log. What’s the task and minutes available?`;
     }
     return `Let’s choose one priority and keep it kind. What’s the one thing that would make today feel “moved forward”?`;
   }
 
   // default: echo + redirect to next micro action
-  if (ctx.mode === 'drill') {
-    return `Acknowledged. Next: name the single next physical action. Example: “Open doc and write 3 bullets.”`;
+  if (ctx.mode === 'enforcement') {
+    return `ACKNOWLEDGED. NEXT ACTION: ONE PHYSICAL STEP. RIGHT NOW.`;
   }
-  if (ctx.mode === 'analyst') {
-    return `Got it. What’s the smallest measurable step you can complete next? Keep it under 10 minutes.`;
+  if (ctx.mode === 'command') {
+    return `Understood. Name the next physical action. Keep it under 10 minutes.`;
   }
-  return `I hear you. Let’s pick the tiniest next step—what can you do in the next 5 minutes?`;
+  return `I hear you. What’s the tiniest next step you can do in the next 5 minutes?`;
 }
 

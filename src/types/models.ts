@@ -1,6 +1,12 @@
 export type UUID = string;
 
-export type CoachMode = 'drill' | 'warm' | 'analyst';
+/**
+ * MindMarshal coaching voices:
+ * - support: Level 1 (warm, encouraging)
+ * - command: Level 2 (stern, structured)
+ * - enforcement: Level 3 (high-energy drill-sergeant style, clean/safe)
+ */
+export type CoachMode = 'support' | 'command' | 'enforcement';
 
 export type CoachRole = 'user' | 'coach';
 

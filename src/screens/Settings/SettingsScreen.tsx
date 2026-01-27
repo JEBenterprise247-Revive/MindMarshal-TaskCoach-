@@ -64,38 +64,38 @@ export function SettingsScreen() {
             Coach Personality
           </MMText>
           <Row
-            title="Drill Sergeant"
-            description="Direct, firm, and action-oriented."
+            title="Level 1 — Support"
+            description="Warm, calm, and encouraging."
             right={
               <Switch
-                value={settings.coachMode === 'drill'}
-                onValueChange={() => setCoachMode('drill')}
+                value={settings.coachMode === 'support'}
+                onValueChange={() => setCoachMode('support')}
                 trackColor={{ false: appTheme.colors.surfaceAlt, true: appTheme.colors.accent2 }}
-                thumbColor={settings.coachMode === 'drill' ? '#07101F' : appTheme.colors.textMuted}
+                thumbColor={settings.coachMode === 'support' ? '#07101F' : appTheme.colors.textMuted}
               />
             }
           />
           <Row
-            title="Warm Ally"
-            description="Supportive, kind, and motivating."
+            title="Level 2 — Command"
+            description="Firm, structured, and accountable."
             right={
               <Switch
-                value={settings.coachMode === 'warm'}
-                onValueChange={() => setCoachMode('warm')}
+                value={settings.coachMode === 'command'}
+                onValueChange={() => setCoachMode('command')}
                 trackColor={{ false: appTheme.colors.surfaceAlt, true: appTheme.colors.accent2 }}
-                thumbColor={settings.coachMode === 'warm' ? '#07101F' : appTheme.colors.textMuted}
+                thumbColor={settings.coachMode === 'command' ? '#07101F' : appTheme.colors.textMuted}
               />
             }
           />
           <Row
-            title="Calm Analyst"
-            description="Structured guidance and small plans."
+            title="Level 3 — Enforcement"
+            description="High-energy execution. Intense, clean, and motivating."
             right={
               <Switch
-                value={settings.coachMode === 'analyst'}
-                onValueChange={() => setCoachMode('analyst')}
+                value={settings.coachMode === 'enforcement'}
+                onValueChange={() => setCoachMode('enforcement')}
                 trackColor={{ false: appTheme.colors.surfaceAlt, true: appTheme.colors.accent2 }}
-                thumbColor={settings.coachMode === 'analyst' ? '#07101F' : appTheme.colors.textMuted}
+                thumbColor={settings.coachMode === 'enforcement' ? '#07101F' : appTheme.colors.textMuted}
               />
             }
           />

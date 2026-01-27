@@ -7,7 +7,7 @@ import { MMInput } from '../../components/MMInput';
 import { MMScreen } from '../../components/MMScreen';
 import { MMText } from '../../components/MMText';
 import { useInterval } from '../../hooks/useInterval';
-import { getFocusCoachLine } from '../../services/coachEngine';
+import { getFocusCoachLine, getFocusEndNotification } from '../../services/coachEngine';
 import { mmHapticImpact, mmHapticSuccess } from '../../services/haptics';
 import { cancelNotification, scheduleFocusEndNotification } from '../../services/notifications';
 import { mmSpeak, mmStopSpeaking } from '../../services/tts';
@@ -84,7 +84,7 @@ export function FocusScreen() {
 
     void mmHapticSuccess(settings.hapticsEnabled);
     const line = getFocusCoachLine(settings.coachMode, 'end', selectedTask?.title);
-    mmSpeak(settings.ttsEnabled, line);
+    mmSpeak(settings.ttsEnabled, line, settings.coachMode);
   }, [
     secondsLeft,
     isRunning,
@@ -107,7 +107,7 @@ export function FocusScreen() {
     if (plannedSeconds >= 6 * 60 && secondsLeft === half) {
       midPromptFiredRef.current = true;
       const line = getFocusCoachLine(settings.coachMode, 'mid', selectedTask?.title);
-      mmSpeak(settings.ttsEnabled, line);
+      mmSpeak(settings.ttsEnabled, line, settings.coachMode);
     }
   }, [isRunning, secondsLeft, plannedSeconds, settings.coachMode, settings.ttsEnabled, selectedTask?.title]);
 
@@ -123,13 +123,10 @@ export function FocusScreen() {
 
     void mmHapticImpact(settings.hapticsEnabled, 'medium');
     const line = getFocusCoachLine(settings.coachMode, 'start', selectedTask?.title);
-    mmSpeak(settings.ttsEnabled, line);
+    mmSpeak(settings.ttsEnabled, line, settings.coachMode);
 
-    notificationIdRef.current = await scheduleFocusEndNotification(
-      plannedSeconds,
-      'Focus block complete',
-      'Nice work. Take one breath, then choose the next tiny step.',
-    );
+    const n = getFocusEndNotification(settings.coachMode, selectedTask?.title);
+    notificationIdRef.current = await scheduleFocusEndNotification(plannedSeconds, n.title, n.body);
   }
 
   async function pause() {
@@ -142,7 +139,7 @@ export function FocusScreen() {
 
     void mmHapticImpact(settings.hapticsEnabled, 'light');
     const line = getFocusCoachLine(settings.coachMode, 'pause', selectedTask?.title);
-    mmSpeak(settings.ttsEnabled, line);
+    mmSpeak(settings.ttsEnabled, line, settings.coachMode);
 
     await cancelNotification(notificationIdRef.current);
     notificationIdRef.current = null;
@@ -156,13 +153,10 @@ export function FocusScreen() {
 
     void mmHapticImpact(settings.hapticsEnabled, 'medium');
     const line = getFocusCoachLine(settings.coachMode, 'resume', selectedTask?.title);
-    mmSpeak(settings.ttsEnabled, line);
+    mmSpeak(settings.ttsEnabled, line, settings.coachMode);
 
-    notificationIdRef.current = await scheduleFocusEndNotification(
-      secondsLeft,
-      'Focus block complete',
-      'Nice work. Take one breath, then choose the next tiny step.',
-    );
+    const n = getFocusEndNotification(settings.coachMode, selectedTask?.title);
+    notificationIdRef.current = await scheduleFocusEndNotification(secondsLeft, n.title, n.body);
   }
 
   async function stop(outcome: 'stopped' | 'interrupted' = 'stopped') {

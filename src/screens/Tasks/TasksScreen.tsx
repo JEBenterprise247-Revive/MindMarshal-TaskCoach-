@@ -11,6 +11,7 @@ import { MMInput } from '../../components/MMInput';
 import { MMScreen } from '../../components/MMScreen';
 import { MMText } from '../../components/MMText';
 import type { TasksStackParamList } from '../../navigation/types';
+import { getTaskNudgeLine } from '../../services/coachEngine';
 import { useAppStore } from '../../store/appStore';
 import type { TaskPriority } from '../../types/models';
 import { appTheme } from '../../theme/appTheme';
@@ -20,6 +21,7 @@ export function TasksScreen() {
   const tasks = useAppStore((s) => s.tasks);
   const addTask = useAppStore((s) => s.addTask);
   const toggleTaskComplete = useAppStore((s) => s.toggleTaskComplete);
+  const coachMode = useAppStore((s) => s.settings.coachMode);
 
   const openTasks = useMemo(() => tasks.filter((t) => !t.completedAt), [tasks]);
   const doneTasks = useMemo(() => tasks.filter((t) => !!t.completedAt), [tasks]);
@@ -44,10 +46,11 @@ export function TasksScreen() {
 
           {openTasks.length === 0 ? (
             <MMText variant="muted">
-              No open tasks. Add one small, finishable next step — MindMarshal will help you break it down.
+              {getTaskNudgeLine(coachMode, 'empty')}
             </MMText>
           ) : (
             <View style={{ gap: appTheme.space.sm }}>
+              <MMText variant="muted">{getTaskNudgeLine(coachMode, 'openList')}</MMText>
               {openTasks.map((t) => {
                 const doneSteps = t.steps.filter((s) => !!s.doneAt).length;
                 const totalSteps = t.steps.length;

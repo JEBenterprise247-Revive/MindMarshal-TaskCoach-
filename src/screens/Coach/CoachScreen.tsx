@@ -13,6 +13,17 @@ import { mmSpeak, mmStopSpeaking } from '../../services/tts';
 import { useAppStore } from '../../store/appStore';
 import { appTheme } from '../../theme/appTheme';
 
+function parseLevelSwitch(input: string): { level: 1 | 2 | 3; mode: 'support' | 'command' | 'enforcement' } | null {
+  const m = input.trim().match(/\blevel\s*([123])\b/i);
+  if (!m) return null;
+  const lvl = Number(m[1]) as 1 | 2 | 3;
+  return lvl === 1
+    ? { level: 1, mode: 'support' }
+    : lvl === 2
+      ? { level: 2, mode: 'command' }
+      : { level: 3, mode: 'enforcement' };
+}
+
 export function CoachScreen() {
   const settings = useAppStore((s) => s.settings);
   const setCoachMode = useAppStore((s) => s.setCoachMode);
@@ -31,9 +42,9 @@ export function CoachScreen() {
   const mode = settings.coachMode;
 
   const starter = useMemo(() => {
-    if (mode === 'drill') return 'State the mission. I will keep you on rails.';
-    if (mode === 'analyst') return 'Give me inputs. I will output a plan.';
-    return 'I’ve got you. We’ll make it small and doable.';
+    if (mode === 'enforcement') return 'Level 3: high-energy execution. Fast, clean, relentless.';
+    if (mode === 'command') return 'Level 2: structured, firm, and focused.';
+    return 'Level 1: supportive and calm. Kind, steady, and encouraging.';
   }, [mode]);
 
   // Seed a first coach message once (per install) to avoid a blank screen.
@@ -59,9 +70,24 @@ export function CoachScreen() {
     mmStopSpeaking();
     addCoachMessage({ role: 'user', mode, text: trimmed });
 
+    const levelSwitch = parseLevelSwitch(trimmed);
+    if (levelSwitch) {
+      setCoachMode(levelSwitch.mode);
+      const ack =
+        levelSwitch.level === 1
+          ? `Level 1 set. I’m right here with you. What’s the next small step?`
+          : levelSwitch.level === 2
+            ? `Level 2 set. State the objective and the next step.`
+            : `LEVEL 3 SET. LOCK IN. NAME THE TARGET. MOVE.`;
+      addCoachMessage({ role: 'coach', mode: levelSwitch.mode, text: ack });
+      mmSpeak(settings.ttsEnabled, ack, levelSwitch.mode);
+      setText('');
+      return;
+    }
+
     const reply = generateCoachReply({ mode, openTasks, streakDays }, trimmed);
     addCoachMessage({ role: 'coach', mode, text: reply });
-    mmSpeak(settings.ttsEnabled, reply);
+    mmSpeak(settings.ttsEnabled, reply, mode);
 
     setText('');
   }
@@ -127,19 +153,19 @@ export function CoachScreen() {
           <MMText variant="muted">Pick the tone that helps you most right now.</MMText>
           <View style={{ flexDirection: 'row', gap: appTheme.space.sm, flexWrap: 'wrap' }}>
             <MMButton
-              label="Drill Sergeant"
-              variant={mode === 'drill' ? 'primary' : 'ghost'}
-              onPress={() => setCoachMode('drill')}
+              label="Level 1 • Support"
+              variant={mode === 'support' ? 'primary' : 'ghost'}
+              onPress={() => setCoachMode('support')}
             />
             <MMButton
-              label="Warm Ally"
-              variant={mode === 'warm' ? 'primary' : 'ghost'}
-              onPress={() => setCoachMode('warm')}
+              label="Level 2 • Command"
+              variant={mode === 'command' ? 'primary' : 'ghost'}
+              onPress={() => setCoachMode('command')}
             />
             <MMButton
-              label="Calm Analyst"
-              variant={mode === 'analyst' ? 'primary' : 'ghost'}
-              onPress={() => setCoachMode('analyst')}
+              label="Level 3 • Enforcement"
+              variant={mode === 'enforcement' ? 'primary' : 'ghost'}
+              onPress={() => setCoachMode('enforcement')}
             />
           </View>
 

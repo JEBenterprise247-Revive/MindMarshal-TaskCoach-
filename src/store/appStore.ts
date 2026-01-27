@@ -49,11 +49,20 @@ type AppState = {
 };
 
 const defaultSettings: AppSettings = {
-  coachMode: 'warm',
+  coachMode: 'support',
   ttsEnabled: true,
   hapticsEnabled: true,
   reduceMotion: false,
 };
+
+function migrateCoachMode(mode: any): CoachMode {
+  if (mode === 'support' || mode === 'command' || mode === 'enforcement') return mode;
+  // legacy values
+  if (mode === 'warm') return 'support';
+  if (mode === 'analyst') return 'command';
+  if (mode === 'drill') return 'enforcement';
+  return 'support';
+}
 
 export const useAppStore = create<AppState>()(
   persist(
@@ -215,7 +224,23 @@ export const useAppStore = create<AppState>()(
     {
       name: 'mindmarshal_app_v1',
       storage: createJSONStorage(() => mmStorage),
-      version: 1,
+      version: 2,
+      migrate: (persistedState: any, version: number) => {
+        if (!persistedState || typeof persistedState !== 'object') return persistedState;
+        if (version >= 2) return persistedState;
+
+        const next = { ...persistedState };
+        if (next.settings?.coachMode) {
+          next.settings = { ...next.settings, coachMode: migrateCoachMode(next.settings.coachMode) };
+        }
+        if (Array.isArray(next.coachMessages)) {
+          next.coachMessages = next.coachMessages.map((m: any) => ({
+            ...m,
+            mode: migrateCoachMode(m?.mode),
+          }));
+        }
+        return next;
+      },
     },
   ),
 );
