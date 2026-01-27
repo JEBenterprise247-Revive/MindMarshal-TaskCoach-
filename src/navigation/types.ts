@@ -6,6 +6,8 @@ export type HomeStackParamList = {
   Home: undefined;
   Settings: undefined;
   About: undefined;
+  PrivacyPolicy: undefined;
+  Terms: undefined;
 };
 
 export type TasksStackParamList = {

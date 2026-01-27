@@ -159,6 +159,45 @@ export function SettingsScreen() {
       <MMCard>
         <View style={{ gap: appTheme.space.md }}>
           <MMText variant="subtitle" weight="900">
+            Legal
+          </MMText>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Open Privacy Policy"
+            onPress={() => navigation.navigate('PrivacyPolicy')}
+            style={{
+              padding: appTheme.space.md,
+              borderRadius: appTheme.radius.lg,
+              backgroundColor: appTheme.colors.surfaceAlt,
+              borderWidth: 1,
+              borderColor: appTheme.colors.border,
+            }}
+          >
+            <MMText weight="900">Privacy Policy</MMText>
+            <MMText variant="muted">How MindMarshal handles your data</MMText>
+          </Pressable>
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Open Terms of Use"
+            onPress={() => navigation.navigate('Terms')}
+            style={{
+              padding: appTheme.space.md,
+              borderRadius: appTheme.radius.lg,
+              backgroundColor: appTheme.colors.surfaceAlt,
+              borderWidth: 1,
+              borderColor: appTheme.colors.border,
+            }}
+          >
+            <MMText weight="900">Terms of Use</MMText>
+            <MMText variant="muted">Usage and disclaimer</MMText>
+          </Pressable>
+        </View>
+      </MMCard>
+
+      <MMCard>
+        <View style={{ gap: appTheme.space.md }}>
+          <MMText variant="subtitle" weight="900">
             About
           </MMText>
 

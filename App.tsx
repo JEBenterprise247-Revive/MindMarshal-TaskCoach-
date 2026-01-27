@@ -7,6 +7,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AppNavigator } from './src/navigation/AppNavigator';
 import { BrandedLaunchOverlay } from './src/components/BrandedLaunchOverlay';
+import { MMErrorBoundary } from './src/components/MMErrorBoundary';
 import { useAppStore } from './src/store/appStore';
 import { appTheme } from './src/theme/appTheme';
 
@@ -28,7 +29,9 @@ export default function App() {
         }}
       >
         <StatusBar style={appTheme.mode === 'dark' ? 'light' : 'dark'} />
-        <AppNavigator />
+        <MMErrorBoundary>
+          <AppNavigator />
+        </MMErrorBoundary>
         <BrandedLaunchOverlay reduceMotion={reduceMotion} />
       </NavigationContainer>
     </SafeAreaProvider>

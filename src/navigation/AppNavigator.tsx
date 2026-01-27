@@ -13,6 +13,8 @@ import { ReactionTimeScreen } from '../screens/Games/ReactionTimeScreen';
 import { StroopScreen } from '../screens/Games/StroopScreen';
 import { AboutScreen } from '../screens/About/AboutScreen';
 import { HomeScreen } from '../screens/Home/HomeScreen';
+import { PrivacyPolicyScreen } from '../screens/Legal/PrivacyPolicyScreen';
+import { TermsScreen } from '../screens/Legal/TermsScreen';
 import { SettingsScreen } from '../screens/Settings/SettingsScreen';
 import { TaskDetailScreen } from '../screens/Tasks/TaskDetailScreen';
 import { TasksScreen } from '../screens/Tasks/TasksScreen';
@@ -43,6 +45,8 @@ function HomeStackNavigator() {
       <HomeStack.Screen name="Home" component={HomeScreen} />
       <HomeStack.Screen name="Settings" component={SettingsScreen} />
       <HomeStack.Screen name="About" component={AboutScreen} />
+      <HomeStack.Screen name="PrivacyPolicy" component={PrivacyPolicyScreen} />
+      <HomeStack.Screen name="Terms" component={TermsScreen} />
     </HomeStack.Navigator>
   );
 }
