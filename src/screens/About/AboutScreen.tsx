@@ -1,5 +1,6 @@
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
+import Constants from 'expo-constants';
 import React from 'react';
 import { View } from 'react-native';
 
@@ -15,6 +16,10 @@ import { appTheme } from '../../theme/appTheme';
 
 export function AboutScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<HomeStackParamList>>();
+  const appVersion =
+    Constants.expoConfig?.version ?? Constants.manifest2?.extra?.expoClient?.version ?? '1.0.0';
+  const iosBuild = Constants.expoConfig?.ios?.buildNumber;
+  const androidCode = Constants.expoConfig?.android?.versionCode;
 
   return (
     <MMScreen>
@@ -30,6 +35,11 @@ export function AboutScreen() {
             </MMText>
             <MMText variant="muted" style={{ textAlign: 'center' }}>
               Wellness + productivity + coaching. Built for momentum.
+            </MMText>
+            <MMText variant="muted" style={{ textAlign: 'center' }}>
+              Version {appVersion}
+              {iosBuild ? ` (iOS build ${iosBuild})` : ''}
+              {androidCode ? ` (Android code ${androidCode})` : ''}
             </MMText>
           </View>
 

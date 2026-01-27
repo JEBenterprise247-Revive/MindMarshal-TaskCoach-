@@ -13,6 +13,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.mindmarshal.taskcoach",
+      "buildNumber": "1",
       "infoPlist": {
         "NSMicrophoneUsageDescription": "MindMarshal uses the microphone for optional voice input in the Coach.",
         "NSSpeechRecognitionUsageDescription": "MindMarshal uses speech recognition for optional voice input in the Coach."
@@ -20,6 +21,7 @@
     },
     "android": {
       "package": "com.mindmarshal.taskcoach",
+      "versionCode": 1,
       "permissions": [
         "RECORD_AUDIO"
       ]

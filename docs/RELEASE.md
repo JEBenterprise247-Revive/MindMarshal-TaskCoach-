@@ -25,6 +25,10 @@ Recommended sizes:
 - **Android adaptive icon**: 1024×1024 foreground PNG + background color
 - **Splash**: 2048×2048 PNG (or platform-optimized sizes)
 
+This repo includes **SVG sources** you can hand to a designer or export to PNG:
+- `assets/brand/jeb-enterprise-mark.svg`
+- `assets/brand/mindmarshal-splash.svg`
+
 ### 3) Configure store details
 
 Update these placeholders before release:
