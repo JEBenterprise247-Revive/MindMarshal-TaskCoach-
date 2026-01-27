@@ -5,9 +5,9 @@ but the actual uploaded logo file is **not currently present in this repo**.
 
 ### Add the official file here
 
-Place the official logo file in this folder using one of these names:
-- `assets/brand/mindmarshal-logo.png` (preferred)
-- `assets/brand/mindmarshal-logo.webp`
+Place the official logo file in **one** of these locations:
+- **Preferred (as requested):** `src/assets/brand/mindmarshal-logo.png`
+- Alternate: `assets/brand/mindmarshal-logo.png`
 
 ### Requirements (do not modify)
 - Keep original proportions
