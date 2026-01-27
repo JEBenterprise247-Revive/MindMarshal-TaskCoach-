@@ -29,7 +29,11 @@
       "expo-font"
     ],
     "extra": {
-      "appName": "MindMarshal TaskCoach"
+      "appName": "MindMarshal TaskCoach",
+      "branding": {
+        "companyName": "JEB ENTERPRISE",
+        "copyright": "Copyright © 2026 JEB ENTERPRISE. All rights reserved."
+      }
     }
   }
 }

@@ -6,9 +6,12 @@ import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AppNavigator } from './src/navigation/AppNavigator';
+import { BrandedLaunchOverlay } from './src/components/BrandedLaunchOverlay';
+import { useAppStore } from './src/store/appStore';
 import { appTheme } from './src/theme/appTheme';
 
 export default function App() {
+  const reduceMotion = useAppStore((s) => s.settings.reduceMotion);
   return (
     <SafeAreaProvider>
       <NavigationContainer
@@ -26,6 +29,7 @@ export default function App() {
       >
         <StatusBar style={appTheme.mode === 'dark' ? 'light' : 'dark'} />
         <AppNavigator />
+        <BrandedLaunchOverlay reduceMotion={reduceMotion} />
       </NavigationContainer>
     </SafeAreaProvider>
   );

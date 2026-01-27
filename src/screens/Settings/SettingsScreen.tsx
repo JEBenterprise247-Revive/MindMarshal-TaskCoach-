@@ -1,10 +1,15 @@
 import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import React from 'react';
-import { Switch, View } from 'react-native';
+import { Pressable, Switch, View } from 'react-native';
 
+import { JebEnterpriseMark } from '../../branding/JebEnterpriseMark';
+import { JebCopyright } from '../../branding/JebCopyright';
 import { MMCard } from '../../components/MMCard';
+import { MMHeader } from '../../components/MMHeader';
 import { MMScreen } from '../../components/MMScreen';
 import { MMText } from '../../components/MMText';
+import type { HomeStackParamList } from '../../navigation/types';
 import { useAppStore } from '../../store/appStore';
 import { appTheme } from '../../theme/appTheme';
 
@@ -36,7 +41,7 @@ function Row({
 }
 
 export function SettingsScreen() {
-  const navigation = useNavigation();
+  const navigation = useNavigation<NativeStackNavigationProp<HomeStackParamList>>();
   const settings = useAppStore((s) => s.settings);
   const setCoachMode = useAppStore((s) => s.setCoachMode);
   const setTtsEnabled = useAppStore((s) => s.setTtsEnabled);
@@ -45,18 +50,7 @@ export function SettingsScreen() {
 
   return (
     <MMScreen>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
-        <MMText variant="title" weight="900">
-          Settings
-        </MMText>
-        <MMText
-          onPress={() => navigation.goBack()}
-          accessibilityRole="button"
-          style={{ color: appTheme.colors.textMuted }}
-        >
-          Back
-        </MMText>
-      </View>
+      <MMHeader title="Settings" subtitle="Tune your experience." left="back" onLeftPress={() => navigation.goBack()} />
 
       <MMCard>
         <View style={{ gap: appTheme.space.md }}>
@@ -159,6 +153,45 @@ export function SettingsScreen() {
           <MMText variant="muted">
             Your data stays on your device by default. We don’t send it to a server.
           </MMText>
+        </View>
+      </MMCard>
+
+      <MMCard>
+        <View style={{ gap: appTheme.space.md }}>
+          <MMText variant="subtitle" weight="900">
+            About
+          </MMText>
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Open About screen"
+            onPress={() => navigation.navigate('About')}
+            style={{
+              padding: appTheme.space.md,
+              borderRadius: appTheme.radius.lg,
+              backgroundColor: appTheme.colors.surfaceAlt,
+              borderWidth: 1,
+              borderColor: appTheme.colors.border,
+            }}
+          >
+            <MMText weight="900">JEB ENTERPRISE</MMText>
+            <MMText variant="muted">Company info, branding, and copyright</MMText>
+          </Pressable>
+
+          <View
+            style={{
+              padding: appTheme.space.lg,
+              borderRadius: appTheme.radius.xl,
+              borderWidth: 1,
+              borderColor: appTheme.colors.border,
+              backgroundColor: appTheme.colors.surface,
+              alignItems: 'center',
+              gap: appTheme.space.md,
+            }}
+          >
+            <JebEnterpriseMark size="md" />
+            <JebCopyright />
+          </View>
         </View>
       </MMCard>
     </MMScreen>

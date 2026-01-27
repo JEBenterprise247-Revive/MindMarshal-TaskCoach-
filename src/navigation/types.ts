@@ -5,6 +5,7 @@ export type RootStackParamList = {
 export type HomeStackParamList = {
   Home: undefined;
   Settings: undefined;
+  About: undefined;
 };
 
 export type TasksStackParamList = {

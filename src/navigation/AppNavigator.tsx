@@ -11,6 +11,7 @@ import { MemoryGridScreen } from '../screens/Games/MemoryGridScreen';
 import { NBackScreen } from '../screens/Games/NBackScreen';
 import { ReactionTimeScreen } from '../screens/Games/ReactionTimeScreen';
 import { StroopScreen } from '../screens/Games/StroopScreen';
+import { AboutScreen } from '../screens/About/AboutScreen';
 import { HomeScreen } from '../screens/Home/HomeScreen';
 import { SettingsScreen } from '../screens/Settings/SettingsScreen';
 import { TaskDetailScreen } from '../screens/Tasks/TaskDetailScreen';
@@ -41,6 +42,7 @@ function HomeStackNavigator() {
     <HomeStack.Navigator screenOptions={{ headerShown: false }}>
       <HomeStack.Screen name="Home" component={HomeScreen} />
       <HomeStack.Screen name="Settings" component={SettingsScreen} />
+      <HomeStack.Screen name="About" component={AboutScreen} />
     </HomeStack.Navigator>
   );
 }
