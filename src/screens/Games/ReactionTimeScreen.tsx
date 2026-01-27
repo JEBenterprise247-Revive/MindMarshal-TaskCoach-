@@ -1,11 +1,14 @@
 import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import React, { useMemo, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { MMButton } from '../../components/MMButton';
 import { MMCard } from '../../components/MMCard';
+import { MMHeader } from '../../components/MMHeader';
 import { MMScreen } from '../../components/MMScreen';
 import { MMText } from '../../components/MMText';
+import type { GamesStackParamList } from '../../navigation/types';
 import { mmHapticImpact, mmHapticSuccess } from '../../services/haptics';
 import { useAppStore } from '../../store/appStore';
 import { appTheme } from '../../theme/appTheme';
@@ -13,7 +16,7 @@ import { appTheme } from '../../theme/appTheme';
 type Phase = 'idle' | 'waiting' | 'ready' | 'result';
 
 export function ReactionTimeScreen() {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NativeStackNavigationProp<GamesStackParamList>>();
   const settings = useAppStore((s) => s.settings);
   const logGameRun = useAppStore((s) => s.logGameRun);
 
@@ -74,12 +77,7 @@ export function ReactionTimeScreen() {
 
   return (
     <MMScreen>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
-        <MMText variant="title" weight="900">
-          Reaction Time
-        </MMText>
-        <MMButton label="Back" variant="ghost" onPress={() => navigation.goBack()} style={{ minHeight: 40 }} />
-      </View>
+      <MMHeader title="Reaction Time" subtitle="Speed + focus under pressure." left="back" onLeftPress={() => navigation.goBack()} />
 
       <MMCard>
         <View style={{ gap: appTheme.space.md }}>
@@ -92,6 +90,8 @@ export function ReactionTimeScreen() {
 
           <Pressable
             onPress={tap}
+            accessibilityRole="button"
+            accessibilityLabel={phase === 'ready' ? 'Tap now' : 'Reaction area'}
             style={{
               height: 240,
               borderRadius: appTheme.radius.xl,

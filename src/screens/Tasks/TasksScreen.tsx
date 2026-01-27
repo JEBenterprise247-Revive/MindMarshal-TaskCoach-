@@ -1,19 +1,22 @@
 import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import React from 'react';
 import { Modal, Pressable, View } from 'react-native';
 import { useMemo, useState } from 'react';
 
 import { MMButton } from '../../components/MMButton';
 import { MMCard } from '../../components/MMCard';
+import { MMHeader } from '../../components/MMHeader';
 import { MMInput } from '../../components/MMInput';
 import { MMScreen } from '../../components/MMScreen';
 import { MMText } from '../../components/MMText';
+import type { TasksStackParamList } from '../../navigation/types';
 import { useAppStore } from '../../store/appStore';
 import type { TaskPriority } from '../../types/models';
 import { appTheme } from '../../theme/appTheme';
 
 export function TasksScreen() {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NativeStackNavigationProp<TasksStackParamList>>();
   const tasks = useAppStore((s) => s.tasks);
   const addTask = useAppStore((s) => s.addTask);
   const toggleTaskComplete = useAppStore((s) => s.toggleTaskComplete);
@@ -28,12 +31,7 @@ export function TasksScreen() {
 
   return (
     <MMScreen>
-      <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' }}>
-        <MMText variant="title" weight="900">
-          Tasks
-        </MMText>
-        <MMText variant="muted">Clear. Small. Finishable.</MMText>
-      </View>
+      <MMHeader title="Tasks" subtitle="Clear. Small. Finishable." />
 
       <MMCard>
         <View style={{ gap: appTheme.space.md }}>

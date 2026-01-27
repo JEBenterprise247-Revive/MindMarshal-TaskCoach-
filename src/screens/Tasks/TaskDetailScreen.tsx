@@ -1,12 +1,15 @@
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import React, { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { MMButton } from '../../components/MMButton';
 import { MMCard } from '../../components/MMCard';
+import { MMHeader } from '../../components/MMHeader';
 import { MMInput } from '../../components/MMInput';
 import { MMScreen } from '../../components/MMScreen';
 import { MMText } from '../../components/MMText';
+import type { TasksStackParamList } from '../../navigation/types';
 import { useAppStore } from '../../store/appStore';
 import type { UUID } from '../../types/models';
 import { appTheme } from '../../theme/appTheme';
@@ -16,7 +19,7 @@ type Params = {
 };
 
 export function TaskDetailScreen() {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<NativeStackNavigationProp<TasksStackParamList>>();
   const route = useRoute<RouteProp<Params, 'TaskDetail'>>();
   const { taskId } = route.params;
 
@@ -51,14 +54,12 @@ export function TaskDetailScreen() {
 
   return (
     <MMScreen>
-      <View style={{ gap: appTheme.space.xs }}>
-        <MMText variant="title" weight="900">
-          {task.title}
-        </MMText>
-        <MMText variant="muted">
-          {progress.total ? `${progress.done}/${progress.total} steps complete` : 'Break it down into steps'}
-        </MMText>
-      </View>
+      <MMHeader
+        title={task.title}
+        subtitle={progress.total ? `${progress.done}/${progress.total} steps complete` : 'Break it down into steps'}
+        left="back"
+        onLeftPress={() => navigation.goBack()}
+      />
 
       <MMCard>
         <View style={{ gap: appTheme.space.md }}>
